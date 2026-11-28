@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-11-28T23:16:51.495Z",
+  "updatedAt": "2026-11-28T23:21:32.744Z",
   "network": "mainnet",
   "domains": [
     {
       "domain": "signetguard.xyz",
       "status": "ok",
-      "checkedAt": "2026-11-28T23:16:51.495Z",
+      "checkedAt": "2026-11-28T23:21:32.743Z",
       "release": 20
     }
   ],
@@ -15,9 +15,9 @@
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2026-11-28T23:16:59.644Z",
-    "block": "77138774",
-    "summary": "All checks passed (0 pending deployment). Checked in 7.8 s.",
+    "checkedAt": "2026-11-28T23:21:41.005Z",
+    "block": "77139054",
+    "summary": "All checks passed (0 pending deployment). Checked in 8.0 s.",
     "rows": [
       {
         "claim": "The release policy is circuit #6 on processor 0x73153e…, and it gives the published truth table on all 512 inputs",
