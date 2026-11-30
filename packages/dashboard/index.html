@@ -30,7 +30,7 @@
   <ul>
     <li><b>Seal:</b> CI hashes every file of a release and lists the contracts it may call; that becomes a proposal on X Layer. The CI key can only propose.</li>
     <li><b>Approve:</b> the team's approvers approve in their own wallets. TapeOut circuit #6 decides when it publishes: code only 1 approval + 1 h; a new origin 2 + 1 h; a new contract or spender 2 + 24 h; admin changes 3 of 3 + 24 h.</li>
-    <li><b>Guard:</b> a browser extension (a signed pre-release on GitHub; not in the Chrome Web Store yet) checks the page against the sealed release, read from two X Layer nodes, and checks every signature request against the sealed allowlist (circuit #7).</li>
+    <li><b>Guard:</b> a browser extension (a signed pre-release on GitHub, loaded in Chrome in four steps: <a href="./start#guard">install</a>) checks the page against the sealed release, read from two X Layer nodes, and checks every signature request against the sealed allowlist (circuit #7).</li>
     <li><b>Builds on TapeKit:</b> TapeKit already verifies DeWEB files on-chain. Signet adds the signing-time allowlist, risk-tiered approvals with timelocks, CI that can only propose, a domain proof, and a verified copy read from X Layer (built and tested on a local fork; not deployed yet).</li>
   </ul>
   <p>Signet is built by one founder. Its own gates have three approver wallets on three devices, all held by that founder: no single key can publish, but the design is meant for three different people. misthos.world, the first real site sealed, is the founder's own app, not an outside customer.</p>

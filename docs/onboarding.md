@@ -43,7 +43,7 @@ after it, so a quick first click was lost. The handlers are now attached immedia
 |---|---|---|
 | 1 | **The CLI isn't on npm.** `/start` installs it from the site, so it 404s until release #3 is deployed | Publish `signetguard` (name free on npm, checked 2026-11-19); then `/start` says `npm install -g signetguard` |
 | 2 | **The repository is private.** Nobody can read the source, and `uses: …/packages/action` can't work. `/start`'s workflow therefore calls the CLI directly | Make the repo public (or a public mirror of `packages/action`) |
-| 3 | **Guard isn't in the Chrome Web Store** ("coming soon"); users can't install it | Submit it ($5 developer fee, review takes days) |
+| 3 | **Guard isn't in the Chrome Web Store**; users can't install it from a store | Decided 2026-11-30: no store listing. `/start` has a 4-step install of the signed GitHub pre-release (load unpacked) |
 | 4 | **The domain proof isn't enforced yet.** `signet domain --check` verifies the file, but Guard and the dashboard don't require it (`docs/domain-ownership.md`, layer 1) | Build layer 1 (≈ 1–1.5 days, no contract change) |
 | 5 | **A first release takes 24 h** (tier 10), longer than a 6-hour GitHub job. `/start` says to re-run the job after 24 h | Fine, or a "propose only" job plus a separate "publish and deploy" job |
 | 6 | The wizard keeps the salt in **this browser** between its two steps; another browser can't finish (the UI says so; a reservation expires after the factory's `MAX_COMMIT_AGE`) | Acceptable; an export/import of the reservation would help |

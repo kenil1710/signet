@@ -23,6 +23,24 @@ It's live on mainnet: [signetguard.xyz](https://signetguard.xyz) runs on it, and
 
 ---
 
+## Install Guard in 60 seconds
+
+Guard is installed from its signed pre-release on GitHub (Chrome, no store account needed):
+
+1. **Download** `signet-guard-0.3.8.zip` from the [`guard-v0.3.8` release](https://github.com/kenil1710/signet/releases/tag/guard-v0.3.8).
+2. **Unzip** it into a folder you'll keep (Chrome loads Guard from that folder).
+3. Open **`chrome://extensions`** and turn on **Developer mode** (top right).
+4. Click **Load unpacked** and choose the unzipped folder (the one with `manifest.json`).
+
+Then open [signetguard.xyz](https://signetguard.xyz) and click Guard's icon: it shows the sealed release and "this page matches".
+Chrome may warn about developer-mode extensions when it starts; that's expected for an extension loaded this way.
+Check the zip first (optional): `gh attestation verify signet-guard-0.3.8.zip -R kenil1710/signet` (Sigstore build
+attestation), SHA-256 `e4423e7e1516d713109de4b87f8b66af6d078d8d50e2a70b4bc15cd497fea180`.
+
+<!-- TODO install GIF: record ~20 s (download → unzip → chrome://extensions → Developer mode → Load unpacked → green
+seal on signetguard.xyz), save as docs/demo/install-guard.gif, then replace this comment with:
+![Installing Signet Guard: download, unzip, chrome://extensions, Developer mode, Load unpacked](docs/demo/install-guard.gif) -->
+
 ## What is in this repo
 
 | Package | What it does | Status |
@@ -137,7 +155,7 @@ side-by-side test plan: [`docs/vs-scam-detectors.md`](docs/vs-scam-detectors.md)
 - **TapeCode sealing (design ready).** TapeCode uploads to a staging container. `signet seal --from-container`
   reads the exact bytes from the chain, the gate's approvals decide, and SignetRegistry copies the approved files
   to production, where TapeCode's key can't write.
-- Hosting this site on DeWEB (≈ 0.0044 OKB of storage), the Chrome Web Store listing, and the watchtower in 3 regions.
+- Hosting this site on DeWEB (≈ 0.0044 OKB of storage) and the watchtower in 3 regions.
 
 Research, sources and costs: [`docs/ecosystem-integration.md`](docs/ecosystem-integration.md).
 

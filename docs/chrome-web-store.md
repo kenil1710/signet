@@ -1,5 +1,8 @@
 # Chrome Web Store submission: Signet Guard 0.3.8
 
+> **Not pursued (decided 2026-11-30, `docs/decisions.md`).** Guard is installed from its signed GitHub pre-release
+> (load unpacked; 4 steps on `/start`). Kept for reference only.
+
 Everything the Developer Dashboard asks for. Nothing here has been submitted; the team submits it (Chrome Web Store
 developer account, one-time USD 5 registration fee, paid by card to Google: **no OKB**). Updated 2026-11-28 for 0.3.8.
 

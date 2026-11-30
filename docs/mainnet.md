@@ -205,6 +205,16 @@ After (xlayerrpc.okx.com and rpc.xlayer.tech): signet-dev balance **0**, nonce 2
 **The signet-dev rotation is complete:** signet-dev holds no OKB, no circuit NFT (#5, #6, #7 are in the site gate), and
 no role on the gate (not an approver, proposer, recovery or guardian). The guardian is signet-ops.
 
+## Release #21 sealed (2026-11-30, tier 00), not proposed: install Guard in 60 seconds, no Web Store wording
+
+- `release/21` = the site built with `SIGNET_NETWORK=mainnet SIGNET_REPO_PUBLIC=1`, then `signet seal`: manifest
+  `0x361d8468…5846` (filesRoot `0xe25d0559…836a`). Allowlist and origins equal #20's: tier 00 (1 approval + 1 h).
+  `pnpm verify:claims`: all passed (11 + 11); site check passed (390/768/1280/1440, reduced motion).
+- Changes from #20 (4 files): `/start` "Install Guard in 60 seconds" (4 steps; install GIF commented out until
+  recorded), the home page's "not in the Chrome Web Store yet" line, llms.txt and THREAT_MODEL (no store wording, store
+  listing dropped from the roadmap).
+- Not proposed: waits for the founder's yes. Estimate: `proposeRelease` 171,504 gas at 0.02 gwei ≈ 0.0000034 OKB (CI key 0.002670 OKB).
+
 ## Release #20 published (2026-11-28, tier 00): Guard 0.3.8 links, OKX fixed in 0.3.8
 
 - Approved by approver A; timelock over at 15:35:26 UTC; published by `scripts/release-site.sh 20`: Cloudflare deployment `74c9a7f6` (5 new files, 22 reused), publish tx [`0xfe08d0fa…3453`](https://web3.okx.com/explorer/x-layer/tx/0xfe08d0faeb91d589061872c6a607ea14980495f53a1ac69418797e50789a3453) (block 77,111,137 at 15:36:13 UTC, 292,923 gas), `signet/files.json` written (1,889,931 gas) and read back.

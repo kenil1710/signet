@@ -75,6 +75,24 @@ browser against mainnet, with no wallet (about 6–15 seconds, depending on the 
   TapeCode (sealing design ready), and hosting the site on DeWEB. Details:
   [`docs/ecosystem-integration.md`](docs/ecosystem-integration.md).
 
+## Optional: install Guard in 60 seconds
+
+Guard is installed from its signed pre-release on GitHub (Chrome, no store account needed):
+
+1. **Download** `signet-guard-0.3.8.zip` from the [`guard-v0.3.8` release](https://github.com/kenil1710/signet/releases/tag/guard-v0.3.8).
+2. **Unzip** it into a folder you'll keep (Chrome loads Guard from that folder).
+3. Open **`chrome://extensions`** and turn on **Developer mode** (top right).
+4. Click **Load unpacked** and choose the unzipped folder (the one with `manifest.json`).
+
+Then open [signetguard.xyz](https://signetguard.xyz) and click Guard's icon: it shows the sealed release and "this page matches".
+Chrome may warn about developer-mode extensions when it starts; that's expected for an extension loaded this way.
+Check the zip first (optional): `gh attestation verify signet-guard-0.3.8.zip -R kenil1710/signet` (Sigstore build
+attestation), SHA-256 `e4423e7e1516d713109de4b87f8b66af6d078d8d50e2a70b4bc15cd497fea180`.
+
+<!-- TODO install GIF: record ~20 s (download → unzip → chrome://extensions → Developer mode → Load unpacked → green
+seal on signetguard.xyz), save as docs/demo/install-guard.gif, then replace this comment with:
+![Installing Signet Guard: download, unzip, chrome://extensions, Developer mode, Load unpacked](docs/demo/install-guard.gif) -->
+
 ## Minute 3–4: see what it stops
 
 [`docs/attack-report.md`](docs/attack-report.md): **all 12 attacks against Guard users blocked, 0 false blocks
@@ -126,7 +144,7 @@ extension defeats it.
   optional: any approver can still freeze. Naming a new one is tier 11 (3 of 3 + 24 h).
 - **One person holds the keys.** Approvers A, B and C on both gates are three separate wallets on three separate devices, held by one person (Signet is built by a solo founder), as is the recovery address. No single key can publish a release, but one person holds every key. The design is meant for three different people, and a real team should use three.
 
-Guard isn't in the Chrome Web Store (a pre-release zip with a Sigstore build attestation is on GitHub). Guard is tested by hand with Rabby, OKX Wallet and MetaMask on X Layer mainnet
+Guard is a pre-release zip on GitHub with a Sigstore build attestation, loaded unpacked in Chrome ("Optional: install Guard in 60 seconds", above). Guard is tested by hand with Rabby, OKX Wallet and MetaMask on X Layer mainnet
 (enforce mode, 2026-11-28, Guard 0.3.7 and 0.3.8; refusals work: an unsealed transaction refused before the wallet opened, a sealed one reached it; OKX needs Guard 0.3.6 or later, and in Guard 0.3.6–0.3.7 its protection is not guaranteed: it depends on Chrome running Guard's message listener before OKX's; Guard 0.3.8 holds OKX's requests in the page instead; see THREAT_MODEL).
 Tested headless only: Coinbase Wallet, Bitget Wallet and Phantom (copies of the real extensions; refused before the wallet, sealed reached it).
 Not protected yet: Trust Wallet through `window.ethereum` (private channel; its EIP-6963 provider is checked). The automated suites use mock wallets. The gateway runs on staging.
