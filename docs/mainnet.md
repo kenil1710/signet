@@ -28,7 +28,7 @@ sent (project rule: every mainnet transaction is shown with its cost first). Mac
 | Recovery | `0x69400a5f15F6b2D84AAB70989B32266010E6cD93` |
 | Guardian (freeze only) | **none** since 2026-11-24 (signet-ops `0x9275…E291` removed by approvers A and B with `voteRemoveGuardian()`: its keystore password was lost, see "Plan B" below). Before: signet-ops 2026-11-23 → 24 (tier-11 `SetGuardian`, proposal #6); signet-dev until 2026-11-20, then none |
 
-Mode: **enforce** since 2026-11-25 12:25:10 UTC (approver A, see "Enforce mode on" below); observe before (a new gate starts there). Current release: **#18** (published 2026-11-28, tx `0x2711e42f…ba0f`); #3, #4 and #5 were published 2026-11-20; #6 was the tier-11 guardian change (2026-11-23). Release numbers are the gate's proposal ids, shared with admin proposals: #1 and #2 expired unpublished and #6 was an admin change, so #18 is the 15th published site release. See the "Release #…" sections below.
+Mode: **enforce** since 2026-11-25 12:25:10 UTC (approver A, see "Enforce mode on" below); observe before (a new gate starts there). Current release: **#21** (published 2026-12-01, tx `0xb3a21ba8…06ec`); #3, #4 and #5 were published 2026-11-20; #6 was the tier-11 guardian change (2026-11-23). Release numbers are the gate's proposal ids, shared with admin proposals: #1 and #2 expired unpublished and #6 was an admin change, so #21 is the 18th published site release. See the "Release #…" sections below.
 
 ## Transactions (all from signet-dev, in order)
 
@@ -229,6 +229,12 @@ signatures the seal doesn't allow. Visitors without Guard see no difference.
   blocks)"**.
 - Both gates are now in enforce mode. Rollback: back to observe is tier 11 (3 of 3 + 24 h); the fast fix for a
   mismatch is promoting the sealed release's deployment in Vercel (`internal/launch/07-enforce-plan.md`).
+
+## Release #21 published (2026-12-01, tier 00): install Guard in 60 seconds, one-screen pitch, misthos.world in enforce mode
+
+- Approved by approver A; timelock over at 18:20:42 UTC; published by `scripts/release-site.sh 21`: Cloudflare deployment `d366fe08` (8 new files, 20 reused), publish tx [`0xb3a21ba8…06ec`](https://web3.okx.com/explorer/x-layer/tx/0xb3a21ba88ff4fd25d2b5ac142dc59a50f667a558377861a75b5df02511c706ec) (block 77,380,262 at 18:21:38 UTC, 292,923 gas; circuit #6), `signet/files.json` written (8,489 B, 2,074,118 gas) and read back; allowlist and origins unchanged.
+- Checks: 28/28 live files equal `release/21`; `/api/check` and `/api/watchtower` JSON; unknown path → sealed 404; `currentRelease()` 21, `enforced()` true, `frozen()` false on rpc.xlayer.tech and xlayerrpc.okx.com.
+- CI key after #21: 0.002619 OKB. #21 is the 18th published site release. Full code freeze from here to the submission: real bugs only.
 
 ## Release #21 proposed (2026-12-01, tier 00): install Guard in 60 seconds, one-screen pitch, misthos.world in enforce mode
 
