@@ -89,9 +89,7 @@ Chrome may warn about developer-mode extensions when it starts; that's expected 
 Check the zip first (optional): `gh attestation verify signet-guard-0.3.8.zip -R kenil1710/signet` (Sigstore build
 attestation), SHA-256 `e4423e7e1516d713109de4b87f8b66af6d078d8d50e2a70b4bc15cd497fea180`.
 
-<!-- TODO install GIF: record ~20 s (download → unzip → chrome://extensions → Developer mode → Load unpacked → green
-seal on signetguard.xyz), save as docs/demo/install-guard.gif, then replace this comment with:
-![Installing Signet Guard: download, unzip, chrome://extensions, Developer mode, Load unpacked](docs/demo/install-guard.gif) -->
+![Signet Guard 0.3.8 after install: its popup on signetguard.xyz says Sealed, release #20 matches what the team sealed, mode enforce](docs/demo/guard-sealed.png)
 
 ## Minute 3–4: see what it stops
 
@@ -138,7 +136,7 @@ extension defeats it.
   SiteRegistry. Each release is deployed and published seconds apart by `scripts/release-site.sh`; Guard 0.3.4+
   holds the page for up to 60 s while a release can publish, so a rollout doesn't turn it red.
 - **misthos.world** (the founder's own app on Arc, the first real site sealed with Signet; not an outside customer) published release #1 on 2026-11-25 (tier 10:
-  2 approvals + 24 h) and is in **observe** mode; enforce is possible from 2026-12-01 08:14 UTC.
+  2 approvals + 24 h) and is in **enforce** mode since 2026-12-01 ([`0xa2d631a1…84c4`](https://web3.okx.com/explorer/x-layer/evm/tx/0xa2d631a1eb603362a8c18824562d387d1a942c4fafd45eebe033b26065ab84c4)).
 - **No guardian on either gate.** The guardian (signet-ops, a freeze-only key) lost its keystore password, so
   approvers A and B removed it from both gates on 2026-11-24 (`voteRemoveGuardian()`, 2 of 3). A guardian is
   optional: any approver can still freeze. Naming a new one is tier 11 (3 of 3 + 24 h).

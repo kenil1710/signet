@@ -15,9 +15,10 @@
       </div>
     </header>
     <main id="app" class="start">
-      <div class="kicker">Setup · X Layer mainnet · about 15 minutes of your time</div>
+      <div class="kicker">Setup · X Layer mainnet · about 15 minutes of your time, then a 24 h wait</div>
       <h1>Protect your site</h1>
       <p class="lead">After these five steps, no single key can publish a release of your website: your CI only <b>proposes</b> each release, your approvers <b>approve</b> it in their own wallets, and TapeOut circuit #6 decides when it may go live. Users who run Guard are checked against exactly what you sealed.</p>
+      <p class="dim"><b>Timing, honestly:</b> the five steps take about 15 minutes of your time. Your first release then needs <b>2 approvals and a 24-hour wait</b> before it goes live (every team's first release is tier 10, because all its contracts are new). After that, a code-only release needs 1 approval and 1 hour.</p>
       <p class="dim">You need: Node.js 18+, a static site built by GitHub Actions (output folder such as <code>dist/</code>), a wallet on X Layer with ~0.001 OKB, and three approver addresses, ideally held by three different people, each on their own device. One person with three wallets removes the single key, not the single person.</p>
 
       <section class="step quick" id="quick"><h2>Fastest: one command</h2>
@@ -145,8 +146,7 @@ npx -y vercel&#64;39 promote "$URL" --token "$VERCEL_TOKEN"</pre>
           <li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b> (top right).</li>
           <li>Click <b>Load unpacked</b> and choose the unzipped folder (the one with <code>manifest.json</code>).</li>
         </ol>
-        <!-- TODO install GIF: put install-guard.gif in packages/dashboard/public/ and uncomment before sealing:
-        <p><img src="./install-guard.gif" alt="Installing Signet Guard: download, unzip, chrome://extensions, Developer mode, Load unpacked" width="640" loading="lazy" style="max-width:100%;height:auto"></p> -->
+        <p><img src="./guard-sealed.png" alt="Signet Guard 0.3.8 after install: its popup on signetguard.xyz says Sealed, release #20 matches what the team sealed, mode enforce" width="1400" height="944" loading="lazy" style="width:100%;max-width:760px;height:auto;border:1px solid #2A2522"></p>
         <p class="dim">Then open this site and click Guard’s icon: it shows the sealed release and “this page matches”. Chrome may warn about developer-mode extensions when it starts; that’s expected for an extension loaded this way. What Guard reads, stores and never sends: <a href="./privacy">privacy policy</a>.</p>
         <p class="dim" id="wallets" style="scroll-margin-top:96px">It starts in observe mode on every site (it reports, never blocks) unless that site’s team turned enforcement on, and it makes no network call for sites that aren’t sealed. Guard is tested by hand with <b>Rabby</b>, <b>OKX Wallet</b> and <b>MetaMask</b> on X Layer mainnet, in enforce mode (2026-11-28, Guard 0.3.7 and 0.3.8; refusals work: an unsealed transaction was refused before the wallet opened, and a sealed one reached it). OKX Wallet needs Guard 0.3.6 or later, and in Guard 0.3.6–0.3.7 its protection is not guaranteed (it depends on Chrome running Guard's message listener before OKX's); Guard 0.3.8 holds OKX's requests in the page instead. Tested headless only: <b>Coinbase Wallet</b>, <b>Bitget Wallet</b> and <b>Phantom</b> (copies of the real extensions). Not protected yet: <b>Trust Wallet</b> through <code>window.ethereum</code> (its EIP-6963 provider is checked). The automated tests use mock wallets that record every request. In enforce mode it refuses <code>eth_sign</code> and any signature it can't read.</p>
       </section>

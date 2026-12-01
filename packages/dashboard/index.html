@@ -97,11 +97,51 @@
             <a class="btn btn-line" href="check">Check your site's risk, free</a>
           </div>
           <p class="tested"><a href="start#wallets">Tested by hand on X Layer mainnet with Rabby, OKX Wallet and MetaMask.</a></p>
+          <p class="tested"><a href="#pitch">Why a circuit, and verify it in 60 seconds ↓</a></p>
           </div>
         </div>
       </div>
     </div>
     <div class="h-prog" aria-hidden="true"><i></i></div>
+  </section>
+
+  <!-- PITCH: one screen, right after the hero -->
+  <section class="sec" id="pitch" aria-label="Why Signet, and how to check it" style="padding-top:110px;padding-bottom:40px">
+    <div class="wrap">
+      <div class="shead">
+        <span class="label">00 / In one screen</span>
+        <div>
+          <h2 class="stamp h2">One tampered file.<br><em>$1.5B gone.</em></h2>
+          <p class="sub">Bybit's loss came from one JavaScript file swapped on Safe{Wallet}'s site; the contracts were never touched. Signet seals each release of a dApp's website on X Layer, and Guard refuses signatures the team didn't seal.</p>
+        </div>
+      </div>
+      <!-- TODO demo video: put the demo GIF in packages/dashboard/public/ and uncomment before sealing:
+      <p style="margin-top:40px"><img src="./demo.gif" alt="Signet demo: a sealed page, a tampered page, the signature refused" width="960" loading="lazy" style="max-width:100%;height:auto;border:1px solid var(--line)"></p> -->
+      <h3 class="label" style="display:block;margin-top:56px;padding-top:12px;border-top:1px solid var(--line)">Why a TapeOut circuit, not multisig + timelock</h3>
+      <div class="gets" style="margin-top:20px">
+        <div class="gc"><h3>Nobody can change the rule, including us</h3><p>The publish rule is TapeOut circuit #6, whose beacon has no owner: how many approvals each kind of change needs is fixed. A team can change only its approvers and waits, through 3 of 3 + 24 h. In a multisig + timelock, the owners can change the threshold and the delay.</p></div>
+        <div class="gc"><h3>The wait depends on what changed</h3><p>The gate compares the release's sealed contracts and origins with the live one, on-chain: code only, 1 approval + 1 h; a new contract or spender, 2 approvals + 24 h. A timelock gives every change the same wait, and Signet's CI key can only propose.</p></div>
+        <div class="gc"><h3>It protects users at signing</h3><p>Guard's allow / warn / block decision is a second circuit, #7. A multisig guards the deploy; it can't stop a hijacked page (DNS, CDN, hosting) from asking a wallet to sign.</p></div>
+      </div>
+      <div class="proof" style="margin-top:48px">
+        <div class="shell">
+          <div class="top"><i></i><i></i><i></i> <span style="margin-left:8px">Verify in 60 seconds · no wallet, no key</span></div>
+          <pre style="min-height:0;overflow-wrap:anywhere"><span class="p">$</span> cast call 0x73153e5fd2Acac604D49d6ca9fea27b750718F22 "eval(uint256,bytes)(bytes)" 6 0x0b00 --rpc-url https://xlayerrpc.okx.com
+<span class="ok">0x03</span>   <span class="dim"># 1 approval, wait over, code only: publishes</span>
+<span class="p">$</span> cast call 0x73153e5fd2Acac604D49d6ca9fea27b750718F22 "eval(uint256,bytes)(bytes)" 6 0xa901 --rpc-url https://xlayerrpc.okx.com
+<span class="ok">0x00</span>   <span class="dim"># frozen: refused</span>
+<span class="dim">No terminal? The proof page runs the same checks against mainnet in your browser.</span></pre>
+          <p style="padding:0 24px 22px;margin:0"><a class="btn btn-line" href="#pitch" data-link="prove">Open the proof page</a></p>
+        </div>
+        <div class="facts-list">
+          <div class="fl"><small>On X Layer mainnet</small> <b>2 TapeOut circuits (#6 release policy, #7 Guard), each verified on all 512 inputs on 2 RPCs</b></div>
+          <div class="fl"><small>This site</small> <b>Every release since #3 published through its gate; enforce mode since 2026-11-25</b></div>
+          <div class="fl"><small>Cost</small> <b>About 0.0001 OKB per release (propose, publish, 3 manifest files)</b></div>
+          <div class="fl"><small>Benchmark (attacks we wrote, local fork of X Layer)</small> <b>12 of 12 blocked, 0 false blocks</b></div>
+          <div class="fl"><small>Limits</small> <b>Users without Guard aren't protected at signing; one person holds Signet's own keys. <a href="#pitch" data-link="threatModel">Threat model</a> · <a href="#pitch" data-link="claims">Claims</a></b></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- INCIDENT TAPE -->
@@ -501,7 +541,7 @@
       </div>
       <div class="plans">
         <div class="plan"><h3 class="stamp">Free</h3><p>One domain, sealed releases with on-chain approvals, Diff Guard, the "Sealed by Signet" badge, and Guard protection for every visitor who has it.</p><span class="pp">$0 · start now</span></div>
-        <div class="plan hl"><h3 class="stamp">Pro</h3><p>Three domains, a watchtower that checks every minute, private alerts, automatic renewal of on-chain storage, and a verified copy hosted on X Layer.</p><span class="pp">$49 / month · planned, early access</span></div>
+        <div class="plan hl"><h3 class="stamp">Pro</h3><p>Three domains, a watchtower that checks every minute, private alerts, automatic renewal of on-chain storage, and a verified copy hosted on X Layer.</p><span class="pp">$49 / month · planned, not sold yet</span></div>
         <div class="plan"><h3 class="stamp">Enterprise</h3><p>Setup done with your team, incident support, and an API for wallets.</p><span class="pp">from $500 / month · planned</span></div>
       </div>
       <p class="fine" style="margin-top:20px">Who pays: dApp teams, per domain. Users never pay, and Guard is free. Pro and Enterprise prices are planned, not yet sold; there are no paying customers yet.</p>

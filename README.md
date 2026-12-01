@@ -1,15 +1,57 @@
 # Signet: on a site in enforce mode, the website can only get your signature for what its team sealed on X Layer
 
+[![test](https://github.com/kenil1710/signet/actions/workflows/test.yml/badge.svg)](https://github.com/kenil1710/signet/actions/workflows/test.yml)
+[![Guard downloads](https://img.shields.io/github/downloads/kenil1710/signet/total?label=Guard%20downloads)](https://github.com/kenil1710/signet/releases/tag/guard-v0.3.8)
+[![npm downloads](https://img.shields.io/npm/dw/signetguard?label=signetguard%20npm)](https://www.npmjs.com/package/signetguard)
+
+**The problem:** your contracts are audited, your website isn't. Bybit lost about $1.5B to one tampered JavaScript
+file on Safe{Wallet}'s site; the contracts were never touched.
+
+<!-- TODO demo video: replace the image below with the demo GIF/video link once recorded -->
 ![Signet Guard on signetguard.xyz: a sealed release, every file matches, decisions by TapeOut circuit #7 on X Layer](docs/demo/readme-hero.jpg)
 
-A dApp team seals each release of its website on X Layer; no single key can publish a release.
-On a site in enforce mode, users with the Guard extension are refused signatures to contracts and spenders the team didn't seal ([limits](THREAT_MODEL.md)).
-It's live on mainnet: [signetguard.xyz](https://signetguard.xyz) runs on it, and [`/prove`](https://signetguard.xyz/app#/prove) checks it from your browser, with no wallet.
+Signet seals each release of a dApp's website on X Layer. Users with the Guard extension get every page and every
+signature request checked against it; on a site in enforce mode, Guard refuses signatures to contracts and spenders
+the team didn't seal.
 
+### Why a TapeOut circuit, not multisig + timelock
 
-[![test](https://github.com/kenil1710/signet/actions/workflows/test.yml/badge.svg)](https://github.com/kenil1710/signet/actions/workflows/test.yml) Contracts verified on [Sourcify](https://repo.sourcify.dev/196/0x98dB5B6B1545D0fb374da40a02045B93398E0589) (exact match: registry, factory, ReleaseGate implementation; `docs/verify/`).
+- **Nobody can change the rule, including us.** The publish rule is TapeOut circuit #6, whose beacon has no owner:
+  how many approvals each kind of change needs is fixed. A team can change only its approvers and its waits (10 min to
+  5 days), through the slowest tier (3 of 3 + 24 h). In a multisig + timelock, the owners can change the threshold and the delay.
+- **The wait depends on what changed, computed on-chain.** The gate compares the release's sealed contracts and
+  origins with the live release: code only, 1 approval + 1 h; a new contract or spender, 2 approvals + 24 h. A
+  timelock gives every change the same wait, and Signet's CI key can only propose.
+- **It also protects users at signing.** Guard's allow / warn / block decision is a second circuit (#7). A multisig
+  guards the deploy; it can't stop a hijacked page (DNS, CDN, hosting) from asking a wallet to sign.
+
+### Verify in 60 seconds
+
+No wallet, no key. Two rows of circuit #6 on X Layer mainnet ([truth table](docs/policy-truth-table.md)):
+
+```bash
+cast call 0x73153e5fd2Acac604D49d6ca9fea27b750718F22 "eval(uint256,bytes)(bytes)" 6 0x0b00 --rpc-url https://xlayerrpc.okx.com   # 0x03: publishes
+cast call 0x73153e5fd2Acac604D49d6ca9fea27b750718F22 "eval(uint256,bytes)(bytes)" 6 0xa901 --rpc-url https://xlayerrpc.okx.com   # 0x00: frozen, refused
+```
+
+No terminal: open **[/prove](https://signetguard.xyz/app#/prove)**, which runs the circuit checks against mainnet in
+your browser. All claims: `pnpm install && pnpm verify:claims` ([`CLAIMS.md`](CLAIMS.md)).
+
+### Live on X Layer mainnet
+
+- **2 circuits** on TapeOut processor #101: #6 (release policy) and #7 (Guard), each verified on **all 512 inputs** on 2 RPCs.
+- **signetguard.xyz** runs on it: every release since #3 published through its gate, in **enforce** mode since 2026-11-25 ([current release](https://signetguard.xyz/app#/prove)).
+- **About 0.0001 OKB** per release (propose, publish, the 3 manifest files).
+- **12 of 12** attacks blocked, **0** false blocks (attacks we wrote, run on a local fork of X Layer: [benchmark](docs/benchmark.md)).
+
+**Install Guard:** [60 seconds from GitHub](#install-guard-in-60-seconds). **Limits** (users without Guard, one person
+holds Signet's own keys, what is not deployed): [details below](#details-and-limits), [`THREAT_MODEL.md`](THREAT_MODEL.md), [`CLAIMS.md`](CLAIMS.md).
 
 > **Judges: start with [`JUDGES.md`](JUDGES.md)** (5 minutes: what to check, in order, with links). Machine-readable: [`claims.json`](claims.json), [`llms.txt`](llms.txt).
+
+## Details and limits
+
+Contracts verified on [Sourcify](https://repo.sourcify.dev/196/0x98dB5B6B1545D0fb374da40a02045B93398E0589) (exact match: registry, factory, ReleaseGate implementation; `docs/verify/`). It's live on mainnet: [signetguard.xyz](https://signetguard.xyz) runs on it.
 
 **Your contracts are audited. Your website isn't.** Signet protects what your users actually load: no single key can publish a release of your site, a hacked host or DNS is blocked for users with Signet Guard (and caught within minutes where the watchtower runs), and on a site in enforce mode Guard refuses signatures to contracts and spenders your team didn't seal.
 **What teams get:** release approvals with on-chain timelocks (CI only proposes, approvers approve in their own wallets, TapeOut circuit #6 decides), watchtower alerts (running for signetguard.xyz; for other sites with Pro, planned), a freeze any one approver can pull at once, a verified copy read from X Layer (built and tested on a local fork; not deployed yet), and a public proof and badge. **For users:** in enforce mode, Guard **blocks the signature** to any contract or spender the team didn't seal (decided with circuit #7), and in enforce mode refuses `eth_sign` and any signature it can't read (Guard 0.3.5). Signet **builds on TapeKit's** on-chain file verification.
@@ -17,7 +59,7 @@ It's live on mainnet: [signetguard.xyz](https://signetguard.xyz) runs on it, and
 **Benchmark (12 attacks we wrote, on our own local fork of X Layer):** SRI alone blocks 2, Signet Guard with its signature checks switched off ("hash-only") 7, **Signet 12**, with **0 false blocks** ([`docs/benchmark.md`](docs/benchmark.md)).
 **Verify it yourself:** `pnpm install && pnpm verify:claims` (read-only, about 2 minutes, checks [`CLAIMS.md`](CLAIMS.md) against X Layer mainnet).
 **Live site:** https://signetguard.xyz (`www` redirects there; landing page, [dashboard](https://signetguard.xyz/app), [`/prove`](https://signetguard.xyz/app#/prove) against mainnet with no wallet, [setup guide](https://signetguard.xyz/start)). **CLI:** `npm install -g signetguard` ([npm](https://www.npmjs.com/package/signetguard)). Run everything locally: [`docs/TRY-IT-LOCALLY.md`](docs/TRY-IT-LOCALLY.md). License: MIT ([`LICENSE`](LICENSE)).
-**On mainnet** ([`docs/mainnet.md`](docs/mainnet.md)): release-policy circuit **#6** and Guard decision circuit **#7** on processor #101 `0x73153e5fd2Acac604D49d6ca9fea27b750718F22`; SignetRegistry [`0x98dB5B6B…0589`](https://web3.okx.com/explorer/x-layer/evm/address/0x98dB5B6B1545D0fb374da40a02045B93398E0589), SignetFactory [`0xc5e12ffe…7986`](https://web3.okx.com/explorer/x-layer/evm/address/0xc5e12ffe9D5bE7085441bD955724A6FAff9f7986), Signet's site gate for `signetguard.xyz` [`0xa3d4dfb5…4503`](https://web3.okx.com/explorer/x-layer/evm/address/0xa3d4dfb5fB47D2CcF9b4a0a0fcC64Ac3fFef4503), in **enforce** mode since 2026-11-25. misthos.world (the founder's own app on Arc, the first real site sealed with Signet; not an outside customer) published release #1 on 2026-11-25 and is in observe mode until its owner switches (possible from 2026-12-01). Neither gate has a guardian ([`THREAT_MODEL.md`](THREAT_MODEL.md), "Signet's own keys"). **Who holds the keys today:** Approvers A, B and C on both gates are three separate wallets on three separate devices, held by one person (Signet is built by a solo founder), as is the recovery address. No single key can publish a release, but one person holds every key. The design is meant for three different people, and a real team should use three.
+**On mainnet** ([`docs/mainnet.md`](docs/mainnet.md)): release-policy circuit **#6** and Guard decision circuit **#7** on processor #101 `0x73153e5fd2Acac604D49d6ca9fea27b750718F22`; SignetRegistry [`0x98dB5B6B…0589`](https://web3.okx.com/explorer/x-layer/evm/address/0x98dB5B6B1545D0fb374da40a02045B93398E0589), SignetFactory [`0xc5e12ffe…7986`](https://web3.okx.com/explorer/x-layer/evm/address/0xc5e12ffe9D5bE7085441bD955724A6FAff9f7986), Signet's site gate for `signetguard.xyz` [`0xa3d4dfb5…4503`](https://web3.okx.com/explorer/x-layer/evm/address/0xa3d4dfb5fB47D2CcF9b4a0a0fcC64Ac3fFef4503), in **enforce** mode since 2026-11-25. misthos.world (the founder's own app on Arc, the first real site sealed with Signet; not an outside customer) published release #1 on 2026-11-25 and is in **enforce** mode since 2026-12-01 ([`0xa2d631a1…84c4`](https://web3.okx.com/explorer/x-layer/evm/tx/0xa2d631a1eb603362a8c18824562d387d1a942c4fafd45eebe033b26065ab84c4)). Neither gate has a guardian ([`THREAT_MODEL.md`](THREAT_MODEL.md), "Signet's own keys"). **Who holds the keys today:** Approvers A, B and C on both gates are three separate wallets on three separate devices, held by one person (Signet is built by a solo founder), as is the recovery address. No single key can publish a release, but one person holds every key. The design is meant for three different people, and a real team should use three.
 **Honest limits:** users without Guard are not protected at signing; the watchtower alerts their team instead. A stolen hosting or DNS credential can still change what visitors load: Signet detects it and refuses Guard users, it doesn't prevent it ([`THREAT_MODEL.md`](THREAT_MODEL.md)).
 **Tests:** CI runs 173 Foundry tests (the 17 fork tests need an X Layer RPC: `cd packages/contracts && XLAYER_RPC_URL=https://xlayerrpc.okx.com forge test` runs all 190), both circuits on all 512 inputs and every package's unit tests. The staging and attack suites run on a local fork ([`docs/TRY-IT-LOCALLY.md`](docs/TRY-IT-LOCALLY.md)).
 
@@ -37,9 +79,7 @@ Chrome may warn about developer-mode extensions when it starts; that's expected 
 Check the zip first (optional): `gh attestation verify signet-guard-0.3.8.zip -R kenil1710/signet` (Sigstore build
 attestation), SHA-256 `e4423e7e1516d713109de4b87f8b66af6d078d8d50e2a70b4bc15cd497fea180`.
 
-<!-- TODO install GIF: record ~20 s (download → unzip → chrome://extensions → Developer mode → Load unpacked → green
-seal on signetguard.xyz), save as docs/demo/install-guard.gif, then replace this comment with:
-![Installing Signet Guard: download, unzip, chrome://extensions, Developer mode, Load unpacked](docs/demo/install-guard.gif) -->
+![Signet Guard 0.3.8 after install: its popup on signetguard.xyz says Sealed, release #20 matches what the team sealed, mode enforce](docs/demo/guard-sealed.png)
 
 ## What is in this repo
 

@@ -36,7 +36,7 @@ export function watchLine(s: WatchStatus | null, domain?: string): { cls: string
   const head = `Watchtower: last round ${utc(s.updatedAt)} (${ago(s.updatedAt)})${stale ? ' (late: a round runs every 5 minutes)' : ''}`;
   if (!domain) return { cls: s.domains.some((d) => d.status === 'mismatch' || d.status === 'unreachable') ? 'bad' : stale ? 'warnsum' : 'ok', text: `${head}; ${s.domains.map((d) => `${d.domain} ${WORDS[d.status] ?? d.status}${d.release ? ` (release #${d.release})` : ''}`).join('; ') || 'watching no domain'}${s.operator ? `; file-store operator grant valid for ${s.operator.daysLeft} more days` : ''}.` };
   const d = s.domains.find((x) => x.domain === domain);
-  if (!d) return { cls: 'dim', text: `${head}; it doesn't watch ${domain} (watched with Pro).` };
+  if (!d) return { cls: 'dim', text: `${head}; it doesn't watch ${domain}: for now it watches only ${s.domains.map((x) => x.domain).join(', ') || 'no domain'}, and it can't check server-rendered sites yet.` };
   return { cls: d.status === 'ok' ? 'ok' : d.status === 'mismatch' || d.status === 'unreachable' ? 'bad' : 'dim', text: `${head}: ${domain} ${WORDS[d.status] ?? d.status}${d.release ? ` (release #${d.release})` : ''}${d.checkedAt ? `, checked ${ago(d.checkedAt)}` : ''}.` };
 }
 

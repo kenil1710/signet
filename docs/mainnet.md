@@ -205,14 +205,43 @@ After (xlayerrpc.okx.com and rpc.xlayer.tech): signet-dev balance **0**, nonce 2
 **The signet-dev rotation is complete:** signet-dev holds no OKB, no circuit NFT (#5, #6, #7 are in the site gate), and
 no role on the gate (not an approver, proposer, recovery or guardian). The guardian is signet-ops.
 
-## Release #21 sealed (2026-11-30, tier 00), not proposed: install Guard in 60 seconds, no Web Store wording
+## Enforce mode on for misthos.world (2026-12-01, 14:17 IST)
+
+Guard now replaces a page of misthos.world that doesn't match its published seal with its red page and refuses
+signatures the seal doesn't allow. Visitors without Guard see no difference.
+
+- **Call:** `enforce()` (`0x58f93ec9`, value 0) on misthos.world's gate `0xDfFf…4a59`, sent by **approver A**
+  `0xB9ef…2416` from Rabby (`internal/launch/enforce-misthos.js`: `enforce.js` with this gate), after the founder's yes.
+  Allowed from 2026-12-01 08:14:44 UTC (`deployedAt` 1795508084 + 7 days).
+- **Tx** [`0xa2d631a1…84c4`](https://web3.okx.com/explorer/x-layer/tx/0xa2d631a1eb603362a8c18824562d387d1a942c4fafd45eebe033b26065ab84c4),
+  block 77,345,814 (08:47:30 UTC), status success, gas 34,702 at 0.0286 gwei = **0.00000099 OKB**, event
+  `Enforced(0xB9ef…2416)`. A has 0.000145 OKB left.
+- **Before (07:51–07:53 UTC):** on both RPCs: not enforced, not frozen, release #1 current, `proposalCount` 1, no
+  guardian, approvers A, B, C; `enforce()` reverted `TooEarly()` (`0x085de625`) until 08:14:44. On a mainnet fork at
+  08:15 UTC, `enforce()` from A passed (34,702 gas) and `enforced()` became true. The released Guard 0.3.8 zip (build
+  `4e211a7`, headless) on https://misthos.world/: "Release #1 · this page matches", "35 / 35 loaded checked · 26 files
+  + 8 inline + 1 server-rendered page" (green), "Mode: observe". A one-off watchtower run flagged only the HTML
+  document as "not part of the sealed release": the watchtower has no server-rendered page mode (misthos.world's HTML
+  isn't sealed by design); every script file matched.
+- **After:** `enforced()` = true, `frozen()` = false, release 1, on xlayerrpc.okx.com and xlayer.drpc.org. Guard 0.3.8
+  (the released zip, headless) on https://misthos.world/: badge OK, "Release #1 · this page matches what the team
+  sealed", "35 / 35 loaded checked · 26 files + 8 inline + 1 server-rendered page" (green), **"Mode: enforce (Guard
+  blocks)"**.
+- Both gates are now in enforce mode. Rollback: back to observe is tier 11 (3 of 3 + 24 h); the fast fix for a
+  mismatch is promoting the sealed release's deployment in Vercel (`internal/launch/07-enforce-plan.md`).
+
+## Release #21 sealed (2026-12-01, tier 00), not proposed: install Guard in 60 seconds, a one-screen pitch, honest timing and watchtower lines
 
 - `release/21` = the site built with `SIGNET_NETWORK=mainnet SIGNET_REPO_PUBLIC=1`, then `signet seal`: manifest
-  `0x361d8468…5846` (filesRoot `0xe25d0559…836a`). Allowlist and origins equal #20's: tier 00 (1 approval + 1 h).
-  `pnpm verify:claims`: all passed (11 + 11); site check passed (390/768/1280/1440, reduced motion).
-- Changes from #20 (4 files): `/start` "Install Guard in 60 seconds" (4 steps; install GIF commented out until
-  recorded), the home page's "not in the Chrome Web Store yet" line, llms.txt and THREAT_MODEL (no store wording, store
-  listing dropped from the roadmap).
+  `0x0d380121…f111` (filesRoot `0xdcd8ac76…0ab0`, 30 files; the gate's `manifestHashOf` gives the same). Allowlist and
+  origins equal #20's: tier 00 (1 approval + 1 h). `pnpm verify:claims`: all passed (11 + 11); site check passed
+  (390/768/1280/1440, reduced motion). (A first seal on 2026-11-30, `0x361d8468…5846`, was never proposed.)
+- Changes from #20: `/start` "Install Guard in 60 seconds" (4 steps and a still of Guard's popup, `guard-sealed.png`,
+  new) and honest timing (15 minutes, then a 24 h wait for the first release); the home page: a one-screen pitch after
+  the hero (why a circuit, verify in 60 seconds, mainnet numbers, limits linked), a link to it from the hero, no Web
+  Store line, Pro "planned, not sold yet" (was "planned, early access"); the dashboard's watchtower line for a domain it
+  doesn't watch names the domains it does watch and says it can't check server-rendered sites yet (was "watched with
+  Pro"); CLAIMS, THREAT_MODEL, llms.txt: misthos.world in enforce mode, no Web Store wording.
 - Not proposed: waits for the founder's yes. Estimate: `proposeRelease` 171,504 gas at 0.02 gwei ≈ 0.0000034 OKB (CI key 0.002670 OKB).
 
 ## Release #20 published (2026-11-28, tier 00): Guard 0.3.8 links, OKX fixed in 0.3.8
