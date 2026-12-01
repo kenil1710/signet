@@ -230,6 +230,10 @@ signatures the seal doesn't allow. Visitors without Guard see no difference.
 - Both gates are now in enforce mode. Rollback: back to observe is tier 11 (3 of 3 + 24 h); the fast fix for a
   mismatch is promoting the sealed release's deployment in Vercel (`internal/launch/07-enforce-plan.md`).
 
+## Release #21 proposed (2026-12-01, tier 00): install Guard in 60 seconds, one-screen pitch, misthos.world in enforce mode
+
+- Proposed by the CI key at 09:28:14 UTC after the founder's yes: tx [`0x9f1ad2c5…3725`](https://web3.okx.com/explorer/x-layer/tx/0x9f1ad2c5e53bb0b8d4bf0d4e525b025715c86c893a8d49d34c5bae7d06e53725) (block 77,348,258, 168,996 gas, 0.0000034 OKB), manifest `0x0d380121…f111`. Tier 00: 1 approval + 1 h. CI key after: 0.002666 OKB.
+
 ## Release #21 sealed (2026-12-01, tier 00), not proposed: install Guard in 60 seconds, a one-screen pitch, honest timing and watchtower lines
 
 - `release/21` = the site built with `SIGNET_NETWORK=mainnet SIGNET_REPO_PUBLIC=1`, then `signet seal`: manifest
