@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-01T08:47:10.619Z",
+  "updatedAt": "2026-12-01T08:51:37.434Z",
   "network": "mainnet",
   "domains": [
     {
       "domain": "signetguard.xyz",
       "status": "ok",
-      "checkedAt": "2026-12-01T08:47:10.619Z",
+      "checkedAt": "2026-12-01T08:51:37.434Z",
       "release": 20
     }
   ],
@@ -15,9 +15,9 @@
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2026-12-01T08:47:16.414Z",
-    "block": "77345794",
-    "summary": "All checks passed (0 pending deployment). Checked in 5.5 s.",
+    "checkedAt": "2026-12-01T08:51:43.692Z",
+    "block": "77346060",
+    "summary": "All checks passed (0 pending deployment). Checked in 6.0 s.",
     "rows": [
       {
         "claim": "The release policy is circuit #6 on processor 0x73153e…, and it gives the published truth table on all 512 inputs",
@@ -41,7 +41,7 @@
       },
       {
         "claim": "misthos.world: the release files stored on-chain hash to what its gate published",
-        "detail": "release #1: filesRoot, allowlistHash and originsHash recomputed here, 423 files listed, observe mode",
+        "detail": "release #1: filesRoot, allowlistHash and originsHash recomputed here, 423 files listed, enforce mode",
         "status": "PASS"
       },
       {
