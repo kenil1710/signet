@@ -7,8 +7,9 @@
 **The problem:** your contracts are audited, your website isn't. Bybit lost about $1.5B to one tampered JavaScript
 file on Safe{Wallet}'s site; the contracts were never touched.
 
-<!-- TODO demo video: replace the image below with the demo GIF/video link once recorded -->
-![Signet Guard on signetguard.xyz: a sealed release, every file matches, decisions by TapeOut circuit #7 on X Layer](docs/demo/readme-hero.jpg)
+[![Watch the 2-minute demo (2:14): Guard refuses a hostile signature, a hacked page is blocked, the on-chain approvals, /prove](docs/demo/readme-video.jpg)](https://youtu.be/c88foMfjjfI)
+
+**[Watch the 2-minute demo](https://youtu.be/c88foMfjjfI)** (2:14, YouTube)
 
 Signet seals each release of a dApp's website on X Layer. Users with the Guard extension get every page and every
 signature request checked against it; on a site in enforce mode, Guard refuses signatures to contracts and spenders

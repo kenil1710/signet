@@ -1,5 +1,7 @@
 # Signet in 5 minutes
 
+**[Watch the 2-minute demo](https://youtu.be/c88foMfjjfI)** (2:14, YouTube)
+
 **Your contracts are audited. Your website isn't.** Signet protects what your users actually load: no single key can publish a release of your site, a hacked host or DNS is blocked for users with Signet Guard (and caught within minutes where the watchtower runs), and on a site in enforce mode Guard refuses signatures to contracts and spenders your team didn't seal.
 **What teams get:** release approvals with on-chain timelocks (CI only proposes, approvers approve in their own wallets, TapeOut circuit #6 decides), watchtower alerts (running for signetguard.xyz; for other sites with Pro, planned), a freeze any one approver can pull at once, a verified copy read from X Layer (built and tested on a local fork; not deployed yet), and a public proof and badge. **For users:** in enforce mode, Guard **blocks the signature** to any contract or spender the team didn't seal (decided with circuit #7), and in enforce mode refuses `eth_sign` and any signature it can't read (Guard 0.3.5). Signet **builds on TapeKit's** on-chain file verification.
 
