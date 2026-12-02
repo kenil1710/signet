@@ -7,7 +7,7 @@
 **The problem:** your contracts are audited, your website isn't. Bybit lost about $1.5B to one tampered JavaScript
 file on Safe{Wallet}'s site; the contracts were never touched.
 
-[![Watch the 2-minute demo (2:14): Guard refuses a hostile signature, a hacked page is blocked, the on-chain approvals, /prove](docs/demo/readme-video.jpg)](https://youtu.be/c88foMfjjfI)
+[![Watch the 2-minute demo (2:14): Signet Guard refuses a signature the team never sealed, on signetguard.xyz on X Layer mainnet](docs/demo/readme-video.jpg)](https://youtu.be/c88foMfjjfI)
 
 **[Watch the 2-minute demo](https://youtu.be/c88foMfjjfI)** (2:14, YouTube)
 
