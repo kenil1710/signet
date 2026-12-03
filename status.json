@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-03T13:11:37.125Z",
+  "updatedAt": "2026-12-03T13:16:34.556Z",
   "network": "mainnet",
   "domains": [
     {
       "domain": "signetguard.xyz",
       "status": "ok",
-      "checkedAt": "2026-12-03T13:11:37.125Z",
+      "checkedAt": "2026-12-03T13:16:34.556Z",
       "release": 21
     }
   ],
@@ -15,24 +15,24 @@
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2026-12-03T13:11:47.305Z",
-    "block": "77534460",
-    "summary": "2 check(s) not run: a public RPC didn't answer (or is rate-limiting this browser). Nothing failed; reload in a minute. Checked in 9.8 s.",
+    "checkedAt": "2026-12-03T13:16:46.708Z",
+    "block": "77534759",
+    "summary": "1 check(s) FAILED. Checked in 10.8 s.",
     "rows": [
       {
         "claim": "The release policy is circuit #6 on processor 0x73153e…, and it gives the published truth table on all 512 inputs",
-        "detail": "xlayerrpc.okx.com could not be reached: not checked. Reload this page in a minute.",
-        "status": "NOTRUN"
+        "detail": "34 NAND gates, netlist sha256 0x1a2e19870a…, all 512 rows equal the published truth table",
+        "status": "PASS"
       },
       {
         "claim": "The Guard decision circuit gives its published truth table on all 512 inputs",
-        "detail": "xlayerrpc.okx.com could not be reached: not checked. Reload this page in a minute.",
-        "status": "NOTRUN"
+        "detail": "circuit #7: 22 NAND gates, netlist sha256 0x03c94d0295…, all 512 rows equal the published truth table",
+        "status": "PASS"
       },
       {
         "claim": "A taped-out circuit's behavior can't be upgraded (beacon owner 0x0, pinned implementation, pinned processor code)",
-        "detail": "owner 0x0, implementation 0x977f2178…, processor code hash 0x57aa306fd0…",
-        "status": "PASS"
+        "detail": "Failed to fetch",
+        "status": "FAIL"
       },
       {
         "claim": "Signet's registry is deployed and lists its sealed domains",
