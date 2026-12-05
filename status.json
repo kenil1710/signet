@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-05T07:11:33.351Z",
+  "updatedAt": "2026-12-05T07:16:35.619Z",
   "network": "mainnet",
   "domains": [
     {
       "domain": "signetguard.xyz",
       "status": "ok",
-      "checkedAt": "2026-12-05T07:11:33.351Z",
+      "checkedAt": "2026-12-05T07:16:35.618Z",
       "release": 21
     }
   ],
@@ -15,14 +15,14 @@
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2026-12-05T07:11:41.074Z",
-    "block": "77685657",
-    "summary": "All checks passed (0 pending deployment). Checked in 7.5 s.",
+    "checkedAt": "2026-12-05T07:16:44.557Z",
+    "block": "77685958",
+    "summary": "1 check(s) not run: a public RPC didn't answer (or is rate-limiting this browser). Nothing failed; reload in a minute. Checked in 8.5 s.",
     "rows": [
       {
         "claim": "The release policy is circuit #6 on processor 0x73153e…, and it gives the published truth table on all 512 inputs",
-        "detail": "34 NAND gates, netlist sha256 0x1a2e19870a…, all 512 rows equal the published truth table",
-        "status": "PASS"
+        "detail": "xlayerrpc.okx.com could not be reached: not checked. Reload this page in a minute.",
+        "status": "NOTRUN"
       },
       {
         "claim": "The Guard decision circuit gives its published truth table on all 512 inputs",
