@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-05T03:22:02.293Z",
+  "updatedAt": "2026-12-05T03:26:30.466Z",
   "network": "mainnet",
   "domains": [
     {
       "domain": "signetguard.xyz",
       "status": "ok",
-      "checkedAt": "2026-12-05T03:22:02.293Z",
+      "checkedAt": "2026-12-05T03:26:30.466Z",
       "release": 21
     }
   ],
@@ -15,19 +15,19 @@
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2026-12-05T03:22:12.634Z",
-    "block": "77671886",
-    "summary": "3 check(s) not run: a public RPC didn't answer (or is rate-limiting this browser). Nothing failed; reload in a minute. Checked in 10.1 s.",
+    "checkedAt": "2026-12-05T03:26:38.163Z",
+    "block": "77672154",
+    "summary": "All checks passed (0 pending deployment). Checked in 7.5 s.",
     "rows": [
       {
         "claim": "The release policy is circuit #6 on processor 0x73153e…, and it gives the published truth table on all 512 inputs",
-        "detail": "xlayerrpc.okx.com could not be reached: not checked. Reload this page in a minute.",
-        "status": "NOTRUN"
+        "detail": "34 NAND gates, netlist sha256 0x1a2e19870a…, all 512 rows equal the published truth table",
+        "status": "PASS"
       },
       {
         "claim": "The Guard decision circuit gives its published truth table on all 512 inputs",
-        "detail": "xlayerrpc.okx.com could not be reached: not checked. Reload this page in a minute.",
-        "status": "NOTRUN"
+        "detail": "circuit #7: 22 NAND gates, netlist sha256 0x03c94d0295…, all 512 rows equal the published truth table",
+        "status": "PASS"
       },
       {
         "claim": "A taped-out circuit's behavior can't be upgraded (beacon owner 0x0, pinned implementation, pinned processor code)",
@@ -46,8 +46,8 @@
       },
       {
         "claim": "signetguard.xyz: the release files stored on-chain hash to what its gate published",
-        "detail": "xlayerrpc.okx.com could not be reached: not checked. Reload this page in a minute.",
-        "status": "NOTRUN"
+        "detail": "release #21: filesRoot, allowlistHash and originsHash recomputed here, 29 files listed, enforce mode",
+        "status": "PASS"
       }
     ]
   }
