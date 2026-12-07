@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-07T08:26:39.369Z",
+  "updatedAt": "2026-12-07T08:31:27.646Z",
   "network": "mainnet",
   "domains": [
     {
       "domain": "signetguard.xyz",
       "status": "ok",
-      "checkedAt": "2026-12-07T08:26:39.369Z",
+      "checkedAt": "2026-12-07T08:31:27.645Z",
       "release": 21
     }
   ],
@@ -15,9 +15,9 @@
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2026-12-07T08:26:47.838Z",
-    "block": "77862962",
-    "summary": "2 check(s) not run: a public RPC didn't answer (or is rate-limiting this browser). Nothing failed; reload in a minute. Checked in 8.2 s.",
+    "checkedAt": "2026-12-07T08:31:35.501Z",
+    "block": "77863250",
+    "summary": "All checks passed (0 pending deployment). Checked in 7.6 s.",
     "rows": [
       {
         "claim": "The release policy is circuit #6 on processor 0x73153e…, and it gives the published truth table on all 512 inputs",
@@ -41,13 +41,13 @@
       },
       {
         "claim": "misthos.world: the release files stored on-chain hash to what its gate published",
-        "detail": "xlayerrpc.okx.com could not be reached: not checked. Reload this page in a minute.",
-        "status": "NOTRUN"
+        "detail": "release #1: filesRoot, allowlistHash and originsHash recomputed here, 423 files listed, enforce mode",
+        "status": "PASS"
       },
       {
         "claim": "signetguard.xyz: the release files stored on-chain hash to what its gate published",
-        "detail": "xlayerrpc.okx.com could not be reached: not checked. Reload this page in a minute.",
-        "status": "NOTRUN"
+        "detail": "release #21: filesRoot, allowlistHash and originsHash recomputed here, 29 files listed, enforce mode",
+        "status": "PASS"
       }
     ]
   }
