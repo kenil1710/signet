@@ -1,23 +1,23 @@
 {
-  "updatedAt": "2026-12-08T23:37:13.619Z",
+  "updatedAt": "2026-12-08T23:42:11.812Z",
   "network": "mainnet",
   "domains": [
     {
       "domain": "signetguard.xyz",
       "status": "ok",
-      "checkedAt": "2026-12-08T23:37:13.619Z",
+      "checkedAt": "2026-12-08T23:42:11.812Z",
       "release": 21
     }
   ],
   "operator": {
     "until": "2026-12-19T08:05:42.000Z",
-    "daysLeft": 10.4,
+    "daysLeft": 10.3,
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2026-12-08T23:37:21.741Z",
-    "block": "78003996",
-    "summary": "1 check(s) FAILED. Checked in 7.9 s.",
+    "checkedAt": "2026-12-08T23:42:18.046Z",
+    "block": "78004294",
+    "summary": "All checks passed (0 pending deployment). Checked in 5.9 s.",
     "rows": [
       {
         "claim": "The release policy is circuit #6 on processor 0x73153e…, and it gives the published truth table on all 512 inputs",
@@ -31,8 +31,8 @@
       },
       {
         "claim": "A taped-out circuit's behavior can't be upgraded (beacon owner 0x0, pinned implementation, pinned processor code)",
-        "detail": "Failed to fetch",
-        "status": "FAIL"
+        "detail": "owner 0x0, implementation 0x977f2178…, processor code hash 0x57aa306fd0…",
+        "status": "PASS"
       },
       {
         "claim": "Signet's registry is deployed and lists its sealed domains",
