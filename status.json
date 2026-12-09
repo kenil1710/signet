@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-09T18:27:08.136Z",
+  "updatedAt": "2026-12-09T18:32:01.038Z",
   "network": "mainnet",
   "domains": [
     {
       "domain": "signetguard.xyz",
       "status": "ok",
-      "checkedAt": "2026-12-09T18:27:08.136Z",
+      "checkedAt": "2026-12-09T18:32:01.038Z",
       "release": 21
     }
   ],
@@ -15,9 +15,9 @@
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2026-12-09T18:27:28.603Z",
-    "block": "78071790",
-    "summary": "3 check(s) not run: a public RPC didn't answer (or is rate-limiting this browser). Nothing failed; reload in a minute. Checked in 20.0 s.",
+    "checkedAt": "2026-12-09T18:32:24.265Z",
+    "block": "78072085",
+    "summary": "1 check(s) not run: a public RPC didn't answer (or is rate-limiting this browser). Nothing failed; reload in a minute. Checked in 22.4 s.",
     "rows": [
       {
         "claim": "The release policy is circuit #6 on processor 0x73153e…, and it gives the published truth table on all 512 inputs",
@@ -26,8 +26,8 @@
       },
       {
         "claim": "The Guard decision circuit gives its published truth table on all 512 inputs",
-        "detail": "xlayer.drpc.org could not be reached: not checked. Reload this page in a minute.",
-        "status": "NOTRUN"
+        "detail": "circuit #7: 22 NAND gates, netlist sha256 0x03c94d0295…, all 512 rows equal the published truth table",
+        "status": "PASS"
       },
       {
         "claim": "A taped-out circuit's behavior can't be upgraded (beacon owner 0x0, pinned implementation, pinned processor code)",
@@ -36,8 +36,18 @@
       },
       {
         "claim": "Signet's registry is deployed and lists its sealed domains",
-        "detail": "xlayer.drpc.org could not be reached: not checked. Reload this page in a minute.",
-        "status": "NOTRUN"
+        "detail": "2 domain(s) in the registry's list",
+        "status": "PASS"
+      },
+      {
+        "claim": "misthos.world: the release files stored on-chain hash to what its gate published",
+        "detail": "release #1: filesRoot, allowlistHash and originsHash recomputed here, 423 files listed, enforce mode",
+        "status": "PASS"
+      },
+      {
+        "claim": "signetguard.xyz: the release files stored on-chain hash to what its gate published",
+        "detail": "release #21: filesRoot, allowlistHash and originsHash recomputed here, 29 files listed, enforce mode",
+        "status": "PASS"
       }
     ]
   }
