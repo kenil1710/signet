@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-10T00:36:48.648Z",
+  "updatedAt": "2026-12-10T00:41:41.093Z",
   "network": "mainnet",
   "domains": [
     {
       "domain": "signetguard.xyz",
       "status": "ok",
-      "checkedAt": "2026-12-10T00:36:48.648Z",
+      "checkedAt": "2026-12-10T00:41:41.093Z",
       "release": 21
     }
   ],
@@ -15,9 +15,9 @@
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2026-12-10T00:36:56.587Z",
-    "block": "78093972",
-    "summary": "All checks passed (0 pending deployment; 1 project(s) not verified by their domain). Checked in 7.7 s.",
+    "checkedAt": "2026-12-10T00:41:49.469Z",
+    "block": "78094264",
+    "summary": "All checks passed (0 pending deployment). Checked in 8.2 s.",
     "rows": [
       {
         "claim": "The release policy is circuit #6 on processor 0x73153e…, and it gives the published truth table on all 512 inputs",
@@ -41,8 +41,8 @@
       },
       {
         "claim": "misthos.world: the release files stored on-chain hash to what its gate published",
-        "detail": "Not verified: the domain's /.well-known/signet.json couldn't be read from here (it must allow cross-origin reads: Access-Control-Allow-Origin: *).",
-        "status": "UNCONFIRMED"
+        "detail": "release #1: filesRoot, allowlistHash and originsHash recomputed here, 423 files listed, enforce mode",
+        "status": "PASS"
       },
       {
         "claim": "signetguard.xyz: the release files stored on-chain hash to what its gate published",
