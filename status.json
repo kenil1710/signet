@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-11T02:22:08.223Z",
+  "updatedAt": "2026-12-11T02:27:01.821Z",
   "network": "mainnet",
   "domains": [
     {
       "domain": "signetguard.xyz",
       "status": "ok",
-      "checkedAt": "2026-12-11T02:22:08.222Z",
+      "checkedAt": "2026-12-11T02:27:01.821Z",
       "release": 21
     }
   ],
@@ -15,8 +15,8 @@
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2026-12-11T02:22:16.668Z",
-    "block": "78186691",
+    "checkedAt": "2026-12-11T02:27:10.161Z",
+    "block": "78186984",
     "summary": "All checks passed (0 pending deployment). Checked in 7.6 s.",
     "rows": [
       {
