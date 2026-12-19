@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-19T18:11:29.213Z",
+  "updatedAt": "2026-12-19T18:16:46.377Z",
   "network": "mainnet",
   "domains": [
     {
       "domain": "signetguard.xyz",
       "status": "ok",
-      "checkedAt": "2026-12-19T18:11:29.212Z",
+      "checkedAt": "2026-12-19T18:16:46.377Z",
       "release": 21
     }
   ],
@@ -15,9 +15,9 @@
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2026-12-19T18:11:31.786Z",
-    "block": "78934853",
-    "summary": "4 check(s) not run: a public RPC didn't answer (or is rate-limiting this browser). Nothing failed; reload in a minute. Checked in 2.2 s.",
+    "checkedAt": "2026-12-19T18:16:49.406Z",
+    "block": "78935170",
+    "summary": "1 check(s) FAILED. Checked in 2.6 s.",
     "rows": [
       {
         "claim": "The release policy is circuit #6 on processor 0x73153e…, and it gives the published truth table on all 512 inputs",
@@ -31,8 +31,8 @@
       },
       {
         "claim": "A taped-out circuit's behavior can't be upgraded (beacon owner 0x0, pinned implementation, pinned processor code)",
-        "detail": "xlayerrpc.okx.com could not be reached: not checked. Reload this page in a minute.",
-        "status": "NOTRUN"
+        "detail": "Failed to fetch",
+        "status": "FAIL"
       },
       {
         "claim": "Signet's registry is deployed and lists its sealed domains",
