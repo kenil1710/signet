@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T17:46:27.922Z",
+  "updatedAt": "2026-12-21T17:51:29.141Z",
   "network": "mainnet",
   "domains": [
     {
@@ -15,8 +15,8 @@
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2026-12-21T17:46:30.624Z",
-    "block": "79106151",
+    "checkedAt": "2026-12-21T17:51:31.647Z",
+    "block": "79106453",
     "summary": "4 check(s) not run: a public RPC didn't answer (or is rate-limiting this browser). Nothing failed; reload in a minute. Checked in 2.3 s.",
     "rows": [
       {
