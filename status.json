@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T10:01:42.392Z",
+  "updatedAt": "2026-12-23T10:06:28.554Z",
   "network": "mainnet",
   "domains": [
     {
@@ -15,9 +15,9 @@
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2026-12-23T10:01:44.830Z",
+    "checkedAt": "2026-12-23T10:06:31.028Z",
     "block": "79227274",
-    "summary": "4 check(s) not run: a public RPC didn't answer (or is rate-limiting this browser). Nothing failed; reload in a minute. Checked in 2.1 s.",
+    "summary": "4 check(s) not run: a public RPC didn't answer (or is rate-limiting this browser). Nothing failed; reload in a minute. Checked in 2.2 s.",
     "rows": [
       {
         "claim": "The release policy is circuit #6 on processor 0x73153e…, and it gives the published truth table on all 512 inputs",
