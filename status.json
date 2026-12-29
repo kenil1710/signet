@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-29T13:26:36.993Z",
+  "updatedAt": "2026-12-29T13:32:01.309Z",
   "network": "mainnet",
   "domains": [
     {
       "domain": "signetguard.xyz",
       "status": "ok",
-      "checkedAt": "2026-12-29T13:26:36.993Z",
+      "checkedAt": "2026-12-29T13:32:01.309Z",
       "release": 21
     }
   ],
@@ -15,8 +15,8 @@
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2026-12-29T13:26:39.440Z",
-    "block": "79781759",
+    "checkedAt": "2026-12-29T13:32:03.842Z",
+    "block": "79782082",
     "summary": "4 check(s) not run: a public RPC didn't answer (or is rate-limiting this browser). Nothing failed; reload in a minute. Checked in 2.2 s.",
     "rows": [
       {
