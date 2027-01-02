@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-02T10:56:33.838Z",
+  "updatedAt": "2027-01-02T11:07:19.077Z",
   "network": "mainnet",
   "domains": [
     {
       "domain": "signetguard.xyz",
       "status": "ok",
-      "checkedAt": "2027-01-02T10:56:33.838Z",
+      "checkedAt": "2027-01-02T11:07:19.077Z",
       "release": 21
     }
   ],
@@ -15,9 +15,9 @@
     "renewedThisRound": false
   },
   "prove": {
-    "checkedAt": "2027-01-02T10:56:36.361Z",
-    "block": "80118357",
-    "summary": "4 check(s) not run: a public RPC didn't answer (or is rate-limiting this browser). Nothing failed; reload in a minute. Checked in 2.3 s.",
+    "checkedAt": "2027-01-02T11:07:21.714Z",
+    "block": "80119002",
+    "summary": "4 check(s) not run: a public RPC didn't answer (or is rate-limiting this browser). Nothing failed; reload in a minute. Checked in 2.2 s.",
     "rows": [
       {
         "claim": "The release policy is circuit #6 on processor 0x73153e…, and it gives the published truth table on all 512 inputs",
